@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Луговский К. А. — три варианта главной страницы</title>
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#172135;font:500 16px/1.5 Manrope,sans-serif}
+main{width:min(94%,1720px);margin:0 auto;padding:6vh 0}
+header,section,button,h2{display:flex;align-items:center}
+header,h2{justify-content:space-between}
+header{gap:20px;margin-bottom:42px}
+h1{font-size:clamp(28px,3vw,54px);letter-spacing:-.05em;line-height:1.12;margin:10px 0 0;font-weight:700}
+small{font-size:13px;font-weight:700;color:#556175;letter-spacing:.06em}
+section{padding:4px;background:#e4e7ed;border-radius:32px}
+button{color:inherit;gap:8px;font:700 14px Manrope;padding:12px 19px;border:0;border-radius:24px;background:none;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#172135}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,32px)}
+a{display:block;color:inherit;text-decoration:none}
+figure{margin:0;overflow:hidden;border:1px solid #17213517;box-shadow:0 10px 24px #17213509;border-radius:14px;transition:transform .28s}
+img{display:block;width:100%;aspect-ratio:3/2}
+h2{font-size:clamp(20px,1.7vw,32px);letter-spacing:-.04em;margin:22px 0 6px;gap:12px}
+h2 span{font-size:15px;letter-spacing:0;font-weight:600;color:#687388}
+h2 i{font:400 25px Manrope;margin-left:auto}
+p{margin:0;color:#575f70;font-size:clamp(14px,1.08vw,18px)}
+footer{margin-top:42px;color:#626c7c;border-top:1px solid #cfd4dc;padding-top:20px;font-size:14px}
+.mobile figure{max-width:min(100%,32vh);margin:auto;border-radius:24px;box-shadow:0 5px 25px #17213519}
+.mobile img{aspect-ratio:390/844}
+@media(hover:hover){a:hover figure{transform:translateY(-5px)}a:hover h2{color:#234ce7}}
+@media(max-width:940px){main{width:min(90%,620px);padding:30px 0}header{flex-direction:column;align-items:start;margin-bottom:24px}.grid{grid-template-columns:1fr;gap:36px}h2{margin-top:12px}button{padding:10px 14px;font-size:13px}small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){figure{transition:none}}
+</style></head>
+<body><main>
+<header><div><small>Нотариус Москвы · К. А. Луговский</small><h1>Три варианта главной</h1></div>
+<section aria-label="Вид макетов">
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-6 0h12"/></svg>Компьютер</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg>Телефон</button></section></header>
+<div class="grid">
+<a href="01/index.html"><figure><img src="assets/view1.jpg" alt="Вариант с панорамой Москвы"></figure><h2><span>01</span>Вечерняя Москва<i>↗</i></h2><p>Панорама города, тёмно-синий фон и золотые акценты. В центре внимания — нотариус.</p></a>
+<a href="02/index.html"><figure><img src="assets/view2.jpg" alt="Вариант с цветными модулями"></figure><h2><span>02</span>Городской ритм<i>↗</i></h2><p>Крупные кнопки, контрастные цвета и отдельные блоки для записи, расписания и маршрута.</p></a>
+<a href="03/index.html"><figure><img src="assets/view3.jpg" alt="Вариант с портретом в арке"></figure><h2><span>03</span>Классика на бумаге<i>↗</i></h2><p>Бумажная фактура, бордовый курсив и фотография нотариуса за рабочим столом.</p></a>
+</div>
+<footer>Нажмите на макет, чтобы открыть страницу. В вариантах 01 и 02 портрет обработан с помощью ИИ. В варианте 03 использован оригинал с тонировкой. Кнопки записи ведут в действующий сервис YCLIENTS.</footer>
+</main><script>
+const controls=document.querySelectorAll('button');
+controls.forEach((b,index)=>b.onclick=()=>{
+  document.body.classList.toggle('mobile',index===1);
+  controls.forEach((c,j)=>c.setAttribute('aria-pressed',String(j===index)));
+  document.querySelectorAll('img').forEach((img,j)=>img.src='assets/'+(index?'mobile':'view')+(j+1)+'.jpg');
+});
+</script></body></html>
